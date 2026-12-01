@@ -79,7 +79,15 @@ def sh(cmd):
 
 def environment(repeats, data_text):
     java = subprocess.run(["java", "-version"], capture_output=True, text=True).stderr.splitlines()
-    machine = platform.processor() or platform.machine()
+    machine = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"],
+                             capture_output=True, text=True).stdout.strip()
+    if not machine:
+        try:
+            with open("/proc/cpuinfo") as f:
+                machine = next(line.split(":", 1)[1].strip()
+                               for line in f if line.startswith("model name"))
+        except (OSError, StopIteration):
+            machine = platform.processor() or platform.machine()
     lines = [
         "commit=" + sh(["git", "rev-parse", "HEAD"]),
         "measured_at=" + datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
@@ -308,7 +316,6 @@ def main():
                     capture=True).stdout
     (OUT / "data.txt").write_text(data_text)
     (OUT / "environment.txt").write_text(environment(repeats, data_text))
-    print(data_text, end="")
     print((OUT / "environment.txt").read_text(), end="")
 
     runs = []
