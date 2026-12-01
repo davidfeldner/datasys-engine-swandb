@@ -17,3 +17,6 @@ dependency-reduced-pom.xml
 ours.csv
 experiment-data/
 results/
+
+# Generated benchmark inputs; scripts/gen_benchmark_data.py regenerates them
+benchmark-data/
