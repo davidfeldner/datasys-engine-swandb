@@ -1,0 +1,117 @@
+2026-12-01 10:51:52.496,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,0,3,DEBUG,Engine,engine started dataDir=data
+2026-12-01 10:51:52.531,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,0,3,DEBUG,StorageEngine,joinMode=optimized
+2026-12-01 10:51:52.553,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,0,3,DEBUG,SqlParser,statements=7 durationMs=19
+2026-12-01 10:51:52.553,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,1,3,DEBUG,Binder,statement=CreateTableStatement durationMs=0
+2026-12-01 10:51:52.575,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,1,3,DEBUG,StorageEngine,table=customers columns=2 version=0 durationMs=22
+2026-12-01 10:51:52.576,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,1,3,DEBUG,Executor,statement=CREATE table=customers version=0 durationMs=23
+2026-12-01 10:51:52.576,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,2,3,DEBUG,Binder,statement=CreateTableStatement durationMs=0
+2026-12-01 10:51:52.577,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,2,3,DEBUG,StorageEngine,table=orders columns=3 version=0 durationMs=0
+2026-12-01 10:51:52.577,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,2,3,DEBUG,Executor,statement=CREATE table=orders version=0 durationMs=0
+2026-12-01 10:51:52.577,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,3,3,DEBUG,Binder,statement=CreateTableStatement durationMs=0
+2026-12-01 10:51:52.578,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,3,3,DEBUG,StorageEngine,table=shipments columns=3 version=0 durationMs=0
+2026-12-01 10:51:52.578,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,3,3,DEBUG,Executor,statement=CREATE table=shipments version=0 durationMs=0
+2026-12-01 10:51:52.578,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,4,3,DEBUG,StorageEngine,table=customers columns=2 durationMs=0
+2026-12-01 10:51:52.578,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,4,3,DEBUG,Binder,statement=CopyStatement durationMs=0
+2026-12-01 10:51:52.578,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,4,3,DEBUG,StorageEngine,table=customers columns=2 durationMs=0
+2026-12-01 10:51:52.586,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,4,3,DEBUG,VersionedTable,table=customers version=1 partitions=1 committed
+2026-12-01 10:51:52.586,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,4,3,DEBUG,StorageEngine,table=customers partition=0 column=c_name rows=1000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.586,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,4,3,DEBUG,StorageEngine,table=customers partition=0 column=c_city rows=1000 min=city000 max=city099 ndv=100
+2026-12-01 10:51:52.586,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,4,3,DEBUG,StorageEngine,table=customers file=customers.csv rows=1000 partitions=1 version=1 durationMs=8
+2026-12-01 10:51:52.586,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,4,3,DEBUG,Executor,statement=COPY table=customers rows=1000 partitions=1 version=1 durationMs=8
+2026-12-01 10:51:52.586,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders columns=3 durationMs=0
+2026-12-01 10:51:52.586,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,Binder,statement=CopyStatement durationMs=0
+2026-12-01 10:51:52.586,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders columns=3 durationMs=0
+2026-12-01 10:51:52.709,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,VersionedTable,table=orders version=1 partitions=10 committed
+2026-12-01 10:51:52.709,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=0 column=o_orderkey rows=10000 min=1 max=10000 ndv=10000
+2026-12-01 10:51:52.709,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=0 column=o_custname rows=10000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.709,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=0 column=o_quantity rows=10000 min=1 max=11 ndv=11
+2026-12-01 10:51:52.709,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=1 column=o_orderkey rows=10000 min=10001 max=20000 ndv=10000
+2026-12-01 10:51:52.709,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=1 column=o_custname rows=10000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.709,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=1 column=o_quantity rows=10000 min=1 max=11 ndv=11
+2026-12-01 10:51:52.709,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=2 column=o_orderkey rows=10000 min=20001 max=30000 ndv=10000
+2026-12-01 10:51:52.709,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=2 column=o_custname rows=10000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.709,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=2 column=o_quantity rows=10000 min=1 max=11 ndv=11
+2026-12-01 10:51:52.710,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=3 column=o_orderkey rows=10000 min=30001 max=40000 ndv=10000
+2026-12-01 10:51:52.710,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=3 column=o_custname rows=10000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.710,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=3 column=o_quantity rows=10000 min=1 max=11 ndv=11
+2026-12-01 10:51:52.710,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=4 column=o_orderkey rows=10000 min=40001 max=50000 ndv=10000
+2026-12-01 10:51:52.710,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=4 column=o_custname rows=10000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.710,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=4 column=o_quantity rows=10000 min=1 max=11 ndv=11
+2026-12-01 10:51:52.710,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=5 column=o_orderkey rows=10000 min=50001 max=60000 ndv=10000
+2026-12-01 10:51:52.710,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=5 column=o_custname rows=10000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.710,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=5 column=o_quantity rows=10000 min=1 max=11 ndv=11
+2026-12-01 10:51:52.710,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=6 column=o_orderkey rows=10000 min=60001 max=70000 ndv=10000
+2026-12-01 10:51:52.710,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=6 column=o_custname rows=10000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.710,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=6 column=o_quantity rows=10000 min=1 max=11 ndv=11
+2026-12-01 10:51:52.710,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=7 column=o_orderkey rows=10000 min=70001 max=80000 ndv=10000
+2026-12-01 10:51:52.710,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=7 column=o_custname rows=10000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.710,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=7 column=o_quantity rows=10000 min=1 max=11 ndv=11
+2026-12-01 10:51:52.711,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=8 column=o_orderkey rows=10000 min=80001 max=90000 ndv=10000
+2026-12-01 10:51:52.711,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=8 column=o_custname rows=10000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.711,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=8 column=o_quantity rows=10000 min=1 max=11 ndv=11
+2026-12-01 10:51:52.711,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=9 column=o_orderkey rows=10000 min=90001 max=100000 ndv=10000
+2026-12-01 10:51:52.711,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=9 column=o_custname rows=10000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.711,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders partition=9 column=o_quantity rows=10000 min=1 max=11 ndv=11
+2026-12-01 10:51:52.711,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,StorageEngine,table=orders file=orders.csv rows=100000 partitions=10 version=1 durationMs=124
+2026-12-01 10:51:52.711,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,5,3,DEBUG,Executor,statement=COPY table=orders rows=100000 partitions=10 version=1 durationMs=124
+2026-12-01 10:51:52.711,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments columns=3 durationMs=0
+2026-12-01 10:51:52.711,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,Binder,statement=CopyStatement durationMs=0
+2026-12-01 10:51:52.711,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments columns=3 durationMs=0
+2026-12-01 10:51:52.792,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,VersionedTable,table=shipments version=1 partitions=10 committed
+2026-12-01 10:51:52.792,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=0 column=s_shipkey rows=10000 min=1 max=10000 ndv=10000
+2026-12-01 10:51:52.792,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=0 column=s_custname rows=10000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.792,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=0 column=s_weight rows=10000 min=1.0 max=23.0 ndv=23
+2026-12-01 10:51:52.792,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=1 column=s_shipkey rows=10000 min=10001 max=20000 ndv=10000
+2026-12-01 10:51:52.792,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=1 column=s_custname rows=10000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.792,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=1 column=s_weight rows=10000 min=1.0 max=23.0 ndv=23
+2026-12-01 10:51:52.793,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=2 column=s_shipkey rows=10000 min=20001 max=30000 ndv=10000
+2026-12-01 10:51:52.793,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=2 column=s_custname rows=10000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.793,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=2 column=s_weight rows=10000 min=1.0 max=23.0 ndv=23
+2026-12-01 10:51:52.793,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=3 column=s_shipkey rows=10000 min=30001 max=40000 ndv=10000
+2026-12-01 10:51:52.793,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=3 column=s_custname rows=10000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.793,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=3 column=s_weight rows=10000 min=1.0 max=23.0 ndv=23
+2026-12-01 10:51:52.793,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=4 column=s_shipkey rows=10000 min=40001 max=50000 ndv=10000
+2026-12-01 10:51:52.793,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=4 column=s_custname rows=10000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.793,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=4 column=s_weight rows=10000 min=1.0 max=23.0 ndv=23
+2026-12-01 10:51:52.793,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=5 column=s_shipkey rows=10000 min=50001 max=60000 ndv=10000
+2026-12-01 10:51:52.793,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=5 column=s_custname rows=10000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.793,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=5 column=s_weight rows=10000 min=1.0 max=23.0 ndv=23
+2026-12-01 10:51:52.793,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=6 column=s_shipkey rows=10000 min=60001 max=70000 ndv=10000
+2026-12-01 10:51:52.793,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=6 column=s_custname rows=10000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.793,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=6 column=s_weight rows=10000 min=1.0 max=23.0 ndv=23
+2026-12-01 10:51:52.793,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=7 column=s_shipkey rows=10000 min=70001 max=80000 ndv=10000
+2026-12-01 10:51:52.793,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=7 column=s_custname rows=10000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.793,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=7 column=s_weight rows=10000 min=1.0 max=23.0 ndv=23
+2026-12-01 10:51:52.794,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=8 column=s_shipkey rows=10000 min=80001 max=90000 ndv=10000
+2026-12-01 10:51:52.794,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=8 column=s_custname rows=10000 min=cust0000 max=cust0999 ndv=1000
+2026-12-01 10:51:52.794,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=8 column=s_weight rows=10000 min=1.0 max=23.0 ndv=23
+2026-12-01 10:51:52.794,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=9 column=s_shipkey rows=10000 min=90001 max=100000 ndv=10000
+2026-12-01 10:51:52.794,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=9 column=s_custname rows=10000 min=cust0000 max=cust0999 ndv=999
+2026-12-01 10:51:52.794,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments partition=9 column=s_weight rows=10000 min=1.0 max=23.0 ndv=23
+2026-12-01 10:51:52.794,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,StorageEngine,table=shipments file=shipments.csv rows=100000 partitions=10 version=1 durationMs=82
+2026-12-01 10:51:52.794,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,6,3,DEBUG,Executor,statement=COPY table=shipments rows=100000 partitions=10 version=1 durationMs=82
+2026-12-01 10:51:52.794,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,StorageEngine,table=orders columns=3 durationMs=0
+2026-12-01 10:51:52.794,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,StorageEngine,table=shipments columns=3 durationMs=0
+2026-12-01 10:51:52.794,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,StorageEngine,table=customers columns=2 durationMs=0
+2026-12-01 10:51:52.795,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,Binder,statement=SelectStatement durationMs=0
+2026-12-01 10:51:52.797,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,Planner,table=orders filters=0 partitionsTotal=10 partitionsRead=10 partitionsPruned=0
+2026-12-01 10:51:52.797,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,Planner,table=shipments filters=0 partitionsTotal=10 partitionsRead=10 partitionsPruned=0
+2026-12-01 10:51:52.797,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,Planner,table=customers column=c_city comparison=EQUALS const=city042 partition=0 min=city000 max=city099 decision=READ
+2026-12-01 10:51:52.797,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,Planner,table=customers filters=1 partitionsTotal=1 partitionsRead=1 partitionsPruned=0
+2026-12-01 10:51:52.799,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,Planner,table=orders rows=100000 estRows=100000
+2026-12-01 10:51:52.799,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,Planner,table=shipments rows=100000 estRows=100000
+2026-12-01 10:51:52.800,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,Planner,table=customers column=c_city comparison=EQUALS rowsIn=1000 ndv=100 estRows=10
+2026-12-01 10:51:52.800,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,Planner,table=customers rows=1000 estRows=10
+2026-12-01 10:51:52.801,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,Planner,mode=optimized step=1 considered=1 joined=[] estRows=10000000 crossProduct=false
+2026-12-01 10:51:52.801,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,Planner,mode=optimized step=1 considered=2 joined=[] estRows=1000 crossProduct=false
+2026-12-01 10:51:52.801,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,Planner,mode=optimized step=2 considered=0 joined=[1; 2] estRows=100000 crossProduct=false
+2026-12-01 10:51:52.801,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,Planner,mode=optimized join=1 estRows=1000
+2026-12-01 10:51:52.801,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,Planner,mode=optimized join=2 estRows=100000
+2026-12-01 10:51:52.801,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,Planner,joinOrder=shipments;customers;orders mode=optimized rows=100000
+2026-12-01 10:51:52.801,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,Planner,tables=3 joins=2 partitionsTotal=21 partitionsRead=21 partitionsPruned=0 durationMs=5
+2026-12-01 10:51:52.841,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,FilterOperator,column=c_city comparison=EQUALS rowsIn=1000 rowsOut=10
+2026-12-01 10:51:52.841,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,HashJoinOperator,join=1 tables=customers<shipments estRows=1000 rowsBuild=10 rowsProbe=100000 rowsOut=1000 crossProduct=false
+2026-12-01 10:51:52.841,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,HashJoinOperator,join=2 tables=customers>shipments<orders estRows=100000 rowsBuild=1000 rowsProbe=100000 rowsOut=100000 crossProduct=false
+2026-12-01 10:51:52.841,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,StorageEngine,tables=orders;shipments;customers rowsOut=100000 partitionsRead=21 partitionsPruned=0 version=1 durationMs=45
+2026-12-01 10:51:52.844,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,7,3,DEBUG,Executor,statement=SELECT table=orders;shipments;customers rowsOut=100000 partitionsRead=21 partitionsPruned=0 version=1 joinOrder=shipments;customers;orders mode=optimized durationMs=49
+2026-12-01 10:51:53.070,a6c01ea0-bb88-4fdc-8bcc-770e41ba4601,0,3,DEBUG,Engine,engine stopped durationMs=576
