@@ -1,0 +1,61 @@
+\section{Reflections}
+
+\subsection{The work}
+
+At the revision we benchmarked, Part~3 touched 71 files, with 5,391
+insertions and 509 deletions. We counted from \texttt{v0.8} to
+\texttt{ac80140} because this checkout had no \texttt{v1.0} tag. To
+compare implementation work across parts, we counted added and deleted
+Java lines, including tests. Part~1 accounted for 4,169 through
+\texttt{v0.6}, Part~2 for 2,363 from \texttt{v0.6} to \texttt{v0.8},
+and Part~3 for 4,388. By that measure Part~3 was close in size to
+Part~1 and almost twice the size of Part~2. Of the 79 Java files tracked
+at the end, 25 were new in Part~3 and 31 existing files changed. The
+latter count includes small changes to comments, signatures and tests.
+
+The hash join, distinct-value counter, estimator and join-order search
+were new code. The pull-based operator contract from Part~1 held up. A
+hash join could return one row per call to \texttt{next()}, just as a
+scan did. The rework came from what a row position meant. With one
+table, a column's position in the schema was also its position in every
+output row. Once either side could build the hash table, we had to track
+which table owned each column and restore \texttt{FROM} order for
+\texttt{SELECT *}. Part~2's pinned query also had to retain a version
+for every input table. Adding NDV to the catalog meant handling tables
+written before the field existed.
+
+\subsection{The trust}
+
+We trust a \texttt{SELECT} less readily than we did in week~1. Then we
+could follow most of the result by reading the code. Today our first
+check is to follow one statement from the partition counts in the catalog
+to the planner's choices and the join operators' actual row counts. The
+benchmark makes that check concrete, but getting 100,000 rows could
+still hide a wrong column or a missing duplicate. Our tests give us
+stronger evidence about the rows themselves. Four join queries compare
+their sorted output with saved DuckDB results, and another test checks
+that changing the join mode preserves the multiset of rows. We have
+extended those tests and logs as features have been added.
+
+The single addition we would choose is a deterministic interleaving test
+for a join running across a write. Lecture~8 (slides~38--39) shows how
+to force a schedule, and section~2 of Exercise~8 applies the idea to an
+open scan. We already test a pinned single-table scan across a delete. For
+a join, we would pin orders and customers, commit a \texttt{COPY} adding
+one identifiable order for an existing customer, then drain the open
+join. That result should omit the new order. A fresh join should return
+it exactly once. Running those steps in order on one thread makes a
+failure reproducible and tests the point where our versioning and join
+code now meet.
+
+\subsection{AI usage}
+
+In Part~1 we had to correct AI-generated code that read the whole table
+file even after the planner had pruned partitions. Its result rows could
+look right while the engine still did the wrong amount of work. Our
+workflow in Part~3 stayed close to Part~2. We continued using
+DeepSeek-v4.1-1017-flash for coding, testing and debugging. We used
+ChatGPT-6.2-Astra to turn our design notes into documentation and our
+own observations into report prose. As more features began to interact,
+the tests and logs we added gave us a way to review the generated changes
+across the planner, execution and storage code.

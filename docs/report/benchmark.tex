@@ -1,0 +1,98 @@
+\section{Benchmark}
+
+\subsection{Data and measurement}
+
+We ran the three-table query from the optimizer section with two written
+orders. The customers-first order was \texttt{customers, shipments, orders}.
+The orders-first version was \texttt{orders, shipments, customers}. We
+ran each under \texttt{-j syntax}, which forces the written order, and
+under \texttt{-j optimized}, which lets the planner choose.
+
+The customers table held 1,000 unique string names and a city for each.
+Orders and shipments each held 100,000 rows, exactly 100 per customer.
+Each fact table had an integer ID and a customer name. Orders also had an
+integer quantity and shipments a floating-point weight. Assigning the 100
+cities round-robin made \texttt{c\_city = 'city042'} match exactly ten
+customers (1\%). For the timed runs, the committed generator shuffled the
+two foreign-key columns independently with seeds 20261201 and 20261202.
+This was a separate load from the hand-worked example, with the same key
+frequencies and a cap of 10,000 rows per partition.
+
+We measured revision \texttt{ac80140} on an Apple M1 MacBook Air with
+8~GB of RAM, macOS 27.0.1 and Temurin OpenJDK~25.0.4 with a 2~GiB
+maximum heap. Each configuration received a fresh load, followed by one
+discarded warm-up and five timed statements in the same JVM, with warm
+files in the OS cache. We used the executor's \texttt{durationMs}. It
+times binding, planning, execution and collection of the result rows.
+The engine parses the script before starting this timer and serializes
+the rows to CSV after stopping it.
+
+\subsection{Runtime and join order}
+
+Forcing orders and shipments to join first raised the median from 22 to
+228~ms, a difference of 206~ms and a factor of \(228/22=10.36\).
+The ranges did not overlap. The slowest customers-first run took 25~ms
+and the fastest orders-first run took 208~ms.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{benchmark-results/runtime.pdf}
+  \caption{Logged statement times for both written orders under each
+  planner mode. The thin line spans all five timed runs, the thick line
+  spans the middle 50\%, and the dot marks the median.}
+  \label{fig:swandb-join-runtime}
+\end{figure}
+
+\texttt{-j optimized} picked the same physical joins as the forced
+minimum from both written orders. Both optimized plans logged
+\texttt{shipments, customers, orders}. In each, the ten filtered
+customers built the first hash table and shipments probed it, just as
+in the forced customers-first plan. Their medians were 21 and 23~ms.
+With five measurements in one session per configuration, the small
+differences among these three fast runs do not establish a timing
+advantage for any one of them.
+
+\subsection{Estimated and actual rows}
+
+We loaded the four run logs into SwanDB and joined them to
+\texttt{runs.csv} on the session ID. After dropping the warm-up in each
+session, this gave us 20 statement summaries and 40 hash-join records.
+For each configuration, all five runs gave the same estimates and actual
+row counts in Table~\ref{tab:swandb-join-rows}.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}llrrrr@{}}
+    & & \multicolumn{2}{c}{First join} & \multicolumn{2}{c}{Second join} \\
+    \textbf{Mode} & \textbf{First in SQL} & \textbf{Estimated} &
+    \textbf{Actual} & \textbf{Estimated} & \textbf{Actual} \\ \hline
+    Syntax    & Customers & 1,000      & 1,000      & 100,000 & 100,000 \\
+    Syntax    & Orders    & 10,000,000 & 10,000,000 & 100,000 & 100,000 \\
+    Optimized & Customers & 1,000      & 1,000      & 100,000 & 100,000 \\
+    Optimized & Orders    & 1,000      & 1,000      & 100,000 & 100,000
+  \end{tabular}
+  \caption{Output rows per hash join. The first join produces the
+  intermediate and the second produces the final result.}
+  \label{tab:swandb-join-rows}
+\end{table}
+
+The forced maximum paired 100 orders with 100 shipments for each of
+1,000 customers. All ten million pairs then probed the hash table of
+ten filtered customers, which discarded 9.9 million pairs. Joining the
+filtered customers to shipments first produced just \(10\times100=1{,}000\)
+rows. Those rows built the second hash table, which the 100,000 orders
+probed. All four plans still scanned the same 21 partitions and
+materialized the same number of final rows. This shared work helps
+explain why the 10,000-fold difference in first-join rows translated
+into a roughly tenfold difference in statement time.
+
+All eight join-output estimates were exact on these data. Every fact
+partition contained all 1,000 customer names, and each name occurred
+equally often in each whole fact table. There was still an approximation
+inside the calculation. Filtering customers left ten distinct names,
+while the planner carried forward the base NDV of 1,000. The other join
+key also had NDV 1,000, so taking the larger NDV gave the same divisor.
+The approximation changed neither the predicted row counts nor the
+chosen first join in this benchmark.

@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{graphicx}
+\usepackage{microtype}
+
+% Accept both the repository root and this directory as the build directory.
+\makeatletter
+\def\input@path{{docs/report/}}
+\makeatother
+\graphicspath{{docs/report/}}
+\setlength{\parskip}{2pt plus 0.4pt}
+\raggedbottom
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Join ordering in SwanDB\par}
+  \vspace{3pt}
+  {\small How to Build Data Systems \(\cdot\) Project 3\par}
+\end{center}
+
+\input{optimizer}
+\clearpage
+\input{benchmark}
+\clearpage
+\input{reflections}
+\end{document}

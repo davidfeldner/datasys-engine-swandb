@@ -1,0 +1,19 @@
+commit=ac80140f838f8dded95db121730fe2686b7ccf1c
+measured_at=2026-12-01T15:02:24+01:00
+machine=arm
+jvm=openjdk version "25.0.4" 2026-07-21 LTS
+heap=-Xmx2g
+maxRowsPerPartition=10000
+repeats=5 (1 warm-up discarded + 5 timed, one session per configuration)
+warm=warm JVM (the discarded warm-up runs in the timed session); data files in the OS page cache after the load
+predicates=o_custname = s_custname AND s_custname = c_name AND c_city = 'city042'
+configs=min|syntax|customers, shipments, orders; max|syntax|orders, shipments, customers; opt_min|optimized|customers, shipments, orders; opt_max|optimized|orders, shipments, customers
+seed=20261201 orders_seed=20261201 shipments_seed=20261202
+customers=1000 cities=100 per_city=10
+orders=100000 per_customer=100
+shipments=100000 per_customer=100
+filter_city=city042 matches=10 of 1000 (1%)
+max_intermediate=10000000 min_intermediate=1000
+customers.csv schema=c_name STRING, c_city STRING rows=1000 bytes=17000 sha256=5c0c628d66fd054109a33ace6778021eca587ac410459260e0be3d8ab81b72d9
+orders.csv schema=o_orderkey LONG, o_custname STRING, o_quantity LONG rows=100000 bytes=1780895 sha256=d2e78477fe71f783b39129a46d6234a8878d15c36c6da8af092cdd5234dda68f
+shipments.csv schema=s_shipkey LONG, s_custname STRING, s_weight DOUBLE rows=100000 bytes=2177895 sha256=4e8e91e58164edece5ddc86f9a73005f324541ae5ace451d1d14aee3d18aba3b
