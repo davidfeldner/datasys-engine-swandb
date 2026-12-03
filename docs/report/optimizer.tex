@@ -1,0 +1,108 @@
+\section{Optimizer design}
+
+\subsection{Partition statistics}
+
+Part~1's min/max summaries tell us which partitions a filter can skip.
+To choose a join order we also need to estimate how many matches each
+surviving key will produce. We added the number of distinct values
+(NDV) to each column's partition summary in \texttt{catalog.json}.
+During \texttt{COPY} we count the values with a hash set per column,
+including string keys such as customer names. A \texttt{DELETE}
+recounts the partitions it rewrites. For a table created before we
+collected NDV, its first query scans the affected partitions once and
+saves the missing counts in a new version.
+
+We sum the surviving partitions' row counts. For NDV we take the
+largest partition count. We had no workload-specific information and
+assumed that distinct values would be spread fairly evenly across our
+large partitions. If a customer name appears in ten partitions, summing
+their counts includes that name ten times. The maximum is a lower bound
+and the sum an upper bound. Their accuracy depends on overlap. Two partitions with equally many distinct keys could still have disjoint
+sets, in which case the sum is exact.
+
+\subsection{Cardinality estimates}
+
+Let \(N_R\) denote the estimated rows entering an operator from \(R\),
+and \(V_R(a)\) the maximum partition NDV for column \(a\) after pruning.
+We use the formulas from Lecture~11 (slides~11, 13 and 17--18).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ll@{}}
+\textbf{Operation} & \textbf{Estimated output rows} \\ \hline
+Scan & Sum of surviving partition row counts \\
+Equality filter \(R.a=x\) & \(N_R/V_R(a)\) \\
+Range filter \(R.a<x\) or \(R.a>x\) & \(N_R/3\) \\
+Equi-join \(R.a=S.b\) & \(N_R N_S/\max(V_R(a),V_S(b))\)
+\end{tabular}
+\end{center}
+
+Both equality formulas assume uniform key frequencies. The join also
+assumes every key in the smaller domain occurs in the larger one.
+Underestimating the NDV can inflate either estimate by reducing its
+divisor. For range filters we adopted the one-third fallback from
+System~R.\footnote{P.~G. Selinger et al., \emph{Access Path
+Selection in a Relational Database Management System}, SIGMOD, 1979,
+Table~1.} We use it for all range comparisons because one outlier can
+distort interpolation from min/max. We round to whole rows at each step.
+Our floor of one keeps divisors positive and prevents a zero row estimate
+from propagating through later joins. For an intermediate, we carry
+forward its estimated size and approximate each key's NDV by its
+base-column value.
+
+\subsection{Choosing the join order}
+
+Under \texttt{-j optimized}, the default, we estimate every table after
+pruning and filtering and start with the join predicate whose estimated
+output is smallest. Our rule then extends this left-deep plan with the
+connected table that gives the smallest estimated intermediate. Ties
+between extensions favour the earlier \texttt{FROM} position.\footnote{In
+revision \texttt{794c345}, an unconnected candidate can win the size
+comparison. A later join can also read another column's NDV when it
+uses a table-local column index in the combined list. Neither case
+arises in the worked plan below.}
+
+Lecture~11 (slides~27 and~29) places this rule in the greedy family as a
+left-deep variant of Fegaras's Greedy Operator Ordering (1998). Full
+search evaluates complete orders, dynamic programming retains plans for
+subsets of tables, and randomized search explores changes to an order.
+We chose greedy for a predictable baseline whose decisions we can trace
+in the log. Committing to each choice can miss the cheapest complete plan.
+
+At each hash join, the smaller estimated input builds the hash table.
+The current intermediate builds on a tie. We restore the output columns
+to \texttt{FROM} order for \texttt{SELECT *}. The \texttt{-j syntax}
+mode forces the written join order for comparison.
+
+\subsection{Planning the benchmark query by hand}
+
+\begin{verbatim}
+SELECT * FROM orders, shipments, customers
+WHERE o_custname = s_custname AND s_custname = c_name
+  AND c_city = 'city042';
+\end{verbatim}
+
+We ran the Exercise~12 query once with shuffled foreign keys (seed~42)
+and the default 10,000-row partition cap. Each fact table held 100,000
+rows, 100 per customer. Nine shipment partitions recorded 1,000 distinct
+customer names and one recorded 999. Their sum would give 9,999. Their
+maximum gives 1,000, the same NDV as the other two join keys. The
+customers partition had 1,000 rows and 100 cities, so the city filter
+keeps an estimated \(1{,}000/100=10\) rows. Statement~7 of
+\texttt{optimizer-example.log} records the following estimates.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrr@{}}
+\textbf{Join considered} & \textbf{Calculation} & \textbf{Est.\ rows} \\ \hline
+Orders with shipments & \(100{,}000 \times 100{,}000/1{,}000\) & \(10{,}000{,}000\) \\
+Shipments with filtered customers & \(100{,}000 \times 10/1{,}000\) & \(1{,}000\) \\
+Add orders to the chosen pair & \(1{,}000 \times 100{,}000/1{,}000\) & \(100{,}000\)
+\end{tabular}
+\end{center}
+
+The first two rows are the only pairs connected by a predicate. The
+planner chooses shipments and filtered customers because their estimated
+output is 1,000 rows. Orders is then the only table left to add. The
+log records \texttt{shipments;customers;orders}, even though the query
+lists orders first.
