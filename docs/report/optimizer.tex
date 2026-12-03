@@ -2,23 +2,23 @@
 
 \subsection{Partition statistics}
 
-Each partition in \texttt{catalog.json} records its row count and each
-column's minimum, maximum and number of distinct values (NDV). During
-\texttt{COPY} we count distinct values, including strings, with a hash
-set per column. A \texttt{DELETE} recomputes the summaries for every
-partition it rewrites. Older catalogs leave NDV unset. The first query
-to open a legacy table pays for scanning the affected partitions once
-and saving their counts in a new table version.
+Part~1's min/max summaries tell us which partitions a filter can skip.
+To choose a join order we also need to estimate how many matches each
+surviving key will produce. We added the number of distinct values
+(NDV) to each column's partition summary in \texttt{catalog.json}.
+During \texttt{COPY} we count the values with a hash set per column,
+including string keys such as customer names. A \texttt{DELETE}
+recounts the partitions it rewrites. For a table created before we
+collected NDV, its first query scans the affected partitions once and
+saves the missing counts in a new version.
 
-We prune a partition when its own range rules out a filter. Across
-the survivors, row counts add exactly and the overall range spans the
-smallest minimum and largest maximum. For NDV, the largest partition
-count is a lower bound and the sum is an upper bound. Without
-workload-specific data, we assumed that distinct values would be spread
-fairly evenly across our large partitions. We chose the maximum because
-recurring values can appear in several partitions and contribute to the
-sum each time. Partitions with identical counts can still have disjoint
-keys. In that case the maximum undercounts and the sum is exact.
+We sum the surviving partitions' row counts. For NDV we take the
+largest partition count. We had no workload-specific information and
+assumed that distinct values would be spread fairly evenly across our
+large partitions. If a customer name appears in ten partitions, summing
+their counts includes that name ten times. The maximum is a lower bound
+and the sum an upper bound. Their accuracy depends on overlap. Two partitions with equally many distinct keys could still have disjoint
+sets, in which case the sum is exact.
 
 \subsection{Cardinality estimates}
 
@@ -101,11 +101,8 @@ Add orders to the chosen pair & \(1{,}000 \times 100{,}000/1{,}000\) & \(100{,}0
 \end{tabular}
 \end{center}
 
-The first two rows are the only pairs with a join predicate. Joining the
-fact tables first would pair each customer's 100 orders with all 100 of
-their shipments. Starting with filtered customers restricts that work to
-ten names. The log records \texttt{shipments;customers;orders}. The ten
-customers build the first hash table and the 1,000-row intermediate builds
-the second. Although only ten shipment keys remain, carrying forward
-their base NDV gives the same final estimate here because the orders
-key also has 1,000 distinct values.
+The first two rows are the only pairs connected by a predicate. The
+planner chooses shipments and filtered customers because their estimated
+output is 1,000 rows. Orders is then the only table left to add. The
+log records \texttt{shipments;customers;orders}, even though the query
+lists orders first.

@@ -2,11 +2,11 @@
 
 \subsection{Data and measurement}
 
-We ran the three-table query from the optimizer section with two written
-orders. The customers-first order was \texttt{customers, shipments, orders}.
-The orders-first version was \texttt{orders, shipments, customers}. We
-ran each under \texttt{-j syntax}, which forces the written order, and
-under \texttt{-j optimized}, which lets the planner choose.
+We ran the query above with the \texttt{FROM} lists
+\texttt{customers, shipments, orders} and \texttt{orders, shipments, customers}.
+Forcing each order with \texttt{-j syntax} measures the cost of the
+choice. Running both again with \texttt{-j optimized} tests whether
+the planner makes that choice independently of how we write the query.
 
 The customers table held 1,000 unique string names and a city for each.
 Orders and shipments each held 100,000 rows, exactly 100 per customer.

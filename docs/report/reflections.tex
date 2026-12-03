@@ -14,15 +14,14 @@ at the end, 25 were new in Part~3 and 31 existing files changed. The
 latter count includes small changes to comments, signatures and tests.
 
 The hash join, distinct-value counter, estimator and join-order search
-were new code. The pull-based operator contract from Part~1 held up. A
-hash join could return one row per call to \texttt{next()}, just as a
-scan did. The rework came from what a row position meant. With one
-table, a column's position in the schema was also its position in every
-output row. Once either side could build the hash table, we had to track
-which table owned each column and restore \texttt{FROM} order for
-\texttt{SELECT *}. Part~2's pinned query also had to retain a version
-for every input table. Adding NDV to the catalog meant handling tables
-written before the field existed.
+were new code. The hash join fitted Part~1's existing \texttt{next()}
+contract. Column positions took more rework. A shipment's customer
+name has a fixed position in a shipment row, but its position in a
+joined row depends on which table built the hash table. We had to track
+that position for the next join and restore the written column order for
+\texttt{SELECT *}. On the storage side, a query now retains a Part~2
+version pin for each input table. Extending the catalog also meant
+filling in NDVs for tables loaded by earlier releases.
 
 \subsection{The trust}
 
@@ -37,25 +36,23 @@ their sorted output with saved DuckDB results, and another test checks
 that changing the join mode preserves the multiset of rows. We have
 extended those tests and logs as features have been added.
 
-The single addition we would choose is a deterministic interleaving test
-for a join running across a write. Lecture~8 (slides~38--39) shows how
-to force a schedule, and section~2 of Exercise~8 applies the idea to an
-open scan. We already test a pinned single-table scan across a delete. For
-a join, we would pin orders and customers, commit a \texttt{COPY} adding
-one identifiable order for an existing customer, then drain the open
-join. That result should omit the new order. A fresh join should return
-it exactly once. Running those steps in order on one thread makes a
-failure reproducible and tests the point where our versioning and join
-code now meet.
+The single test we would add extends Part~2's snapshot checks to a join.
+Using the deterministic interleaving from Lecture~8 (slides~38--39) and
+Exercise~8 (section~2), we would open a join of orders and customers,
+then commit a \texttt{COPY} adding one identifiable order for an existing
+customer. Draining the open join should return the original rows. Running
+the same query again should add exactly one row with the new order ID.
+We can force that sequence on one thread. A failure would show that the
+join read the wrong version of an input, even if both versions contain
+otherwise valid data.
 
 \subsection{AI usage}
 
-In Part~1 we had to correct AI-generated code that read the whole table
-file even after the planner had pruned partitions. Its result rows could
-look right while the engine still did the wrong amount of work. Our
-workflow in Part~3 stayed close to Part~2. We continued using
-DeepSeek-v4.1-1017-flash for coding, testing and debugging. We used
-ChatGPT-6.2-Astra to turn our design notes into documentation and our
-own observations into report prose. As more features began to interact,
-the tests and logs we added gave us a way to review the generated changes
-across the planner, execution and storage code.
+Our workflow stayed close to Part~2. The main change was how we divided
+the work between models. We kept DeepSeek-v4.1-1017-flash for coding,
+testing and debugging, and used ChatGPT-6.2-Astra to turn our design
+notes and measurements into documentation and report prose. With joins,
+we could compare the planner's prediction with the rows each operator
+produced and check whether changing
+the order preserved the query result. That gave us a way to follow a
+generated change across several components.
